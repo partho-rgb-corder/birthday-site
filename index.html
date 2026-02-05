@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <!-- Importing a clean font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        /* CSS Variables for easy customization */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --white: #ffffff;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color);
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            max-width: 500px;
+            width: 100%;
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            animation: fadeInScale 1s ease-out;
+        }
+
+        /* Animations */
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Welcome Section */
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #764ba2;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .subtext {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        /* Photo Section */
+        .photo-section {
+            margin-bottom: 30px;
+        }
+
+        .photo-section img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border: 5px solid white;
+        }
+
+        /* Message Section */
+        .message-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* Button Styling */
+        .surprise-btn {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(118, 75, 162, 0.6);
+        }
+
+        .surprise-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Hidden Message */
+        #hidden-message {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #fff0f5;
+            border-left: 5px solid #ff69b4;
+            border-radius: 8px;
+            color: #d11d53;
+            font-weight: bold;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 480px) {
+            .welcome-section h1 { font-size: 2rem; }
+            .container { padding: 30px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Welcome Section -->
+        <header class="welcome-section">
+            <h1>Love you adiba 🎉</h1>
+            <p class="subtext">i just cann't prove how i love you! but i always say i love you</p>
+        </header>
+
+        <!-- Photo Section -->
+        <div class="photo-section">
+            <!-- Replace the src with your own image URL -->
+            <img src="https://images.unsplash.com/photo-1530103043960-ef38714abb15?auto=format&fit=crop&w=500&q=80" alt="Birthday Celebration">
+        </div>
+
+        <!-- Message Section -->
+        <div class="message-section">
+            <p>“adiba, this is for You!”</p>
+        </div>
+
+        <!-- Interactive Button -->
+        <button class="surprise-btn" onclick="revealSurprise()">Click for Surprise</button>
+
+        <!-- Hidden Content -->
+        <div id="hidden-message">
+            🎁 SURPRISE! 🎁 <br>
+            love you ever n forever!
+            love you everyday, eveyhours, everyminutes, everysecond🎈✨
+        </div>
+    </div>
+
+    <script>
+        function revealSurprise() {
+            // 1. Trigger Confetti
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#667eea', '#764ba2', '#ff69b4']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#667eea', '#764ba2', '#ff69b4']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // 2. Show the hidden message
+            const message = document.getElementById('hidden-message');
+            message.style.display = 'block';
+
+            // 3. Scroll to the message smoothly
+            message.scrollIntoView({ behavior: 'smooth' });
+
+            // 4. Disable button after click to prevent spamming (optional)
+            const btn = document.querySelector('.surprise-btn');
+            btn.innerText = "Enjoy Your Day!";
+            btn.style.opacity = "0.7";
+            btn.disabled = true;
+        }
+    </script>
+</body>
+</html>
